@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burnx AI</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text: rgba(255, 255, 255, 0.92);
+      --muted: rgba(255, 255, 255, 0.7);
+      --primary: #6d5efc;
+      --primary-2: #2dd4ff;
+      --danger: #ff4d6d;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji",
+        "Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(109, 94, 252, 0.35), transparent 60%),
+        radial-gradient(900px 500px at 85% 20%, rgba(45, 212, 255, 0.25), transparent 60%),
+        radial-gradient(700px 420px at 50% 90%, rgba(255, 77, 109, 0.15), transparent 60%),
+        var(--bg);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 10px 30px rgba(109, 94, 252, 0.35);
+    }
+
+    .brand {
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .form-wrap {
+      padding: 22px;
+    }
+
+    .title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .title h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .title .hint {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      padding: 16px 22px 0;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--card-border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+      flex: 1;
+    }
+
+    .tab-btn:hover { transform: translateY(-1px); }
+
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, rgba(109, 94, 252, 0.28), rgba(45, 212, 255, 0.18));
+      border-color: rgba(109, 94, 252, 0.65);
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      outline: none;
+      background: rgba(0,0,0,0.18);
+      color: var(--text);
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    input:focus {
+      border-color: rgba(109, 94, 252, 0.75);
+      box-shadow: 0 0 0 4px rgba(109, 94, 252, 0.18);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .link {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      opacity: 0.95;
+      border-bottom: 1px dashed rgba(255,255,255,0.35);
+    }
+
+    .link:hover { opacity: 1; }
+
+    .primary {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      color: rgba(255,255,255,0.96);
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 14px 35px rgba(109, 94, 252, 0.25);
+      transition: transform 120ms ease;
+    }
+
+    .primary:hover { transform: translateY(-1px); }
+
+    .secondary {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.18);
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      color: rgba(255,255,255,0.92);
+      background: rgba(255,255,255,0.05);
+      transition: transform 120ms ease;
+    }
+
+    .secondary:hover { transform: translateY(-1px); }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .status {
+      min-height: 20px;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 0 0;
+    }
+
+    .status.error { color: var(--danger); font-weight: 750; }
+
+    .home {
+      padding: 18px 22px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      font-size: 13px;
+      display: none;
+    }
+
+    .home strong { color: var(--text); }
+
+    .home .home-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.18);
+      color: rgba(255,255,255,0.82);
+      font-weight: 750;
+      width: fit-content;
+    }
+
+    .pill .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(45,212,255,0.9);
+      box-shadow: 0 0 0 4px rgba(45,212,255,0.15);
+    }
+
+    .form-pane { display: none; }
+    .form-pane.active { display: block; }
+
+    @media (min-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      .card-inner { grid-template-columns: 1fr; }
+      .home .home-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="logo" aria-hidden="true"></div>
+      <div class="brand">
+        <h1>burnx ai</h1>
+        <p>Login & Sign up</p>
+      </div>
+    </header>
+
+    <div class="card" role="region" aria-label="Authentication">
+      <div class="tabs" role="tablist" aria-label="Choose an option">
+        <button
+          class="tab-btn"
+          id="tab-login"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="pane-login"
+        >Login</button>
+        <button
+          class="tab-btn"
+          id="tab-signup"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="pane-signup"
+        >Sign up</button>
+      </div>
+
+      <div class="card-inner">
+        <div class="form-wrap">
+          <section class="form-pane active" id="pane-login" aria-labelledby="tab-login">
+            <div class="title">
+              <h2>Welcome back</h2>
+              <span class="hint"></span>
+            </div>
+
+            <form id="login-form" autocomplete="on">
+              <label>
+                Email
+                <input name="email" type="email" placeholder="you@example.com" required />
+              </label>
+
+              <label>
+                Password
+                <input name="password" type="password" placeholder="••••••••" required minlength="6" />
+              </label>
+
+              <div class="row">
+                <a class="link" href="#" id="forgot-link">Forgot password?</a>
+              </div>
+
+              <div class="actions">
+                <button class="primary" type="submit">Sign in</button>
+                <button class="secondary" type="button" id="go-home-from-login">
+                  Go to home page
+                </button>
+              </div>
+
+              <div class="status" id="login-status" aria-live="polite"></div>
+            </form>
+          </section>
+
+          <section class="form-pane" id="pane-signup" aria-labelledby="tab-signup">
+            <div class="title">
+              <h2>Create your account</h2>
+              <span class="hint">Demo only — no backend yet</span>
+            </div>
+
+            <form id="signup-form" autocomplete="on">
+              <label>
+                Name
+                <input name="name" type="text" placeholder="Your name" required minlength="2" />
+              </label>
+
+              <label>
+                Email
+                <input name="email" type="email" placeholder="you@example.com" required />
+              </label>
+
+              <label>
+                Password
+                <input name="password" type="password" placeholder="At least 6 characters" required minlength="6" />
+              </label>
+
+              <div class="actions">
+                <button class="primary" type="submit">Create account</button>
+                <button class="secondary" type="button" id="go-home-from-signup">
+                  Go to home page
+                </button>
+              </div>
+
+              <div class="status" id="signup-status" aria-live="polite"></div>
+            </form>
+          </section>
+        </div>
+      </div>
+
+      <div class="home" id="home" role="region" aria-label="Home page">
+        <div>
+          You’re on the <strong>home page</strong> (placeholder). We’ll replace this with the real backend flow later.
+        </div>
+        <div class="home-grid">
+          <div class="pill"><span class="dot"></span>Burnx AI Dashboard</div>
+          <div class="pill"><span class="dot"></span>Personalized feed (future)</div>
+          <div class="pill"><span class="dot"></span>Chat & tools (future)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabLogin = document.getElementById('tab-login');
+    const tabSignup = document.getElementById('tab-signup');
+    const paneLogin = document.getElementById('pane-login');
+    const paneSignup = document.getElementById('pane-signup');
+
+    const home = document.getElementById('home');
+
+    function setTab(which) {
+      const isLogin = which === 'login';
+      tabLogin.setAttribute('aria-selected', String(isLogin));
+      tabSignup.setAttribute('aria-selected', String(!isLogin));
+      paneLogin.classList.toggle('active', isLogin);
+      paneSignup.classList.toggle('active', !isLogin);
+    }
+
+    tabLogin.addEventListener('click', () => {
+      home.style.display = 'none';
+      setTab('login');
+    });
+    tabSignup.addEventListener('click', () => {
+      home.style.display = 'none';
+      setTab('signup');
+    });
+
+    document.getElementById('go-home-from-login').addEventListener('click', () => {
+      home.style.display = 'block';
+    });
+    document.getElementById('go-home-from-signup').addEventListener('click', () => {
+      home.style.display = 'block';
+    });
+
+    function showStatus(el, msg, isError) {
+      el.textContent = msg;
+      el.classList.toggle('error', Boolean(isError));
+    }
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('login-status');
+      const form = e.target;
+      const email = new FormData(form).get('email');
+
+      // Placeholder backend behavior
+      showStatus(status, `Signed in (demo) as ${email}. Redirecting to home...`, false);
+      setTimeout(() => {
+        home.style.display = 'block';
+      }, 600);
+    });
+
+    document.getElementById('signup-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('signup-status');
+      const form = e.target;
+      const name = new FormData(form).get('name');
+
+      // Placeholder backend behavior
+      showStatus(status, `Account created (demo) for ${name}. Redirecting to home...`, false);
+      setTimeout(() => {
+        home.style.display = 'block';
+      }, 600);
+    });
+
+    document.getElementById('forgot-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Forgot password flow will be added with the backend later.');
+    });
+  </script>
+</body>
+</html>
+
+
